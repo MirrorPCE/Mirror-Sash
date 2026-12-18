@@ -1,0 +1,24 @@
+# Build artifacts & Gradle
+.gradle/
+.kotlin/
+.DS_Store
+build/
+out/
+*.iml
+.idea/
+local.properties
+
+# Strictly forbidden closed-source binaries, model weights, keys & env
+*.aar
+*.mrpack
+*.so
+*.gguf
+*.mnn
+*.onnx
+*.bin
+*.key
+*.pem
+*.p12
+*.jks
+.env
+.env.*

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mirrorpce.com/schemas/sash_session_v1.schema.json",
+  "title": "Mirror Sash Conversational Surfing Session & Viewport Contract v1 (sash_session_v1)",
+  "description": "Open Apache-2.0 interface schema for Conversational Surfing (ChatSurf) and Mirror Sash (推窗). Enforces external data fencing (speaker=webview_summary), <= 40 viewport control budget with zero input .value reads, and in-place blindfold FLAG_SECURE protection on password/OTP/payment pages.",
+  "type": "object",
+  "required": [
+    "schema",
+    "port4_enabled",
+    "visible",
+    "clean_storage_url",
+    "host_domain",
+    "blindfold_active",
+    "flag_secure_required",
+    "speaker_tag",
+    "viewport_items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "sash_session_v1"
+    },
+    "port4_enabled": {
+      "type": "boolean",
+      "description": "True only when the user-controlled PORT_4 web sandbox egress switch is enabled."
+    },
+    "visible": {
+      "type": "boolean"
+    },
+    "clean_storage_url": {
+      "type": "string",
+      "description": "Normalized HTTP/HTTPS URL stripped of marketing tracking parameters and credential tokens."
+    },
+    "host_domain": {
+      "type": "string"
+    },
+    "page_title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "blindfold_active": {
+      "type": "boolean",
+      "description": "When true, DOM/OCR extraction and reading-log writes are severed immediately while preserving in-window session cookies."
+    },
+    "blindfold_reason": {
+      "type": ["string", "null"]
+    },
+    "flag_secure_required": {
+      "type": "boolean",
+      "description": "Must be true whenever blindfold_active is true so the host window enables Android hardware FLAG_SECURE (0x2000)."
+    },
+    "speaker_tag": {
+      "type": "string",
+      "const": "webview_summary",
+      "description": "Webpage text must always carry speaker=webview_summary inside <data_fence> and never user instruction authority."
+    },
+    "viewport_items": {
+      "type": "array",
+      "maxItems": 40,
+      "description": "Bounded read-only interactive element descriptors (must be empty when blindfold_active is true; input .value is never exported).",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "editable", "disabled", "bounds"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "type": { "type": "string" },
+          "label": { "type": "string", "maxLength": 80 },
+          "editable": { "type": "boolean" },
+          "disabled": { "type": "boolean" },
+          "touch_focused": { "type": "boolean" },
+          "bounds": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "relay_slots": {
+      "type": ["object", "null"],
+      "description": "Optional cross-modal entity slots extracted from non-sensitive public pages; must be null when blindfold_active is true.",
+      "additionalProperties": false,
+      "properties": {
+        "source_clean_url": { "type": "string" },
+        "entity_title": { "type": "string" },
+        "address": { "type": ["string", "null"] },
+        "phone_number": { "type": ["string", "null"] },
+        "business_hours": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
