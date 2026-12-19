@@ -11,8 +11,8 @@ When over two-thirds of everyday lookups end directly in a conversational answer
 
 **ChatSurf (`Conversational Surfing` / `对话式上网`)** inverts the mobile web relationship:
 1. **`Chat Home` (`对话主页`)** is the single clean entry point; static factual reads finish silently in the background without waking a browser renderer.
-2. **`Mirror-Sash` (`推窗`)**—named after the 17th-century counter-balanced *sash window* (a clear pane of glass sliding open on demand, without heavy *chrome*)—renders the real webpage when visual verification, first-party store coupons, forms, or checkout are needed.
-3. **`Bubble Sidecar` (`气泡随行`)** recedes to the screen edge with `FLAG_NOT_FOCUSABLE` so it never steals input focus, while **in-place password blindfolding** severs DOM/OCR reads, halts local logging, and raises Android hardware `FLAG_SECURE` (`0x00002000`) the millisecond a password, OTP, or payment field appears—keeping normal website login cookies alive in-window.
+2. **`Mirror-Sash` (`推窗`)**—named after the 17th-century counter-balanced *sash window* (a clear pane of glass sliding open on demand, without heavy *UI chrome*)—renders the real webpage when visual verification, first-party store coupons, forms, or checkout are needed.
+3. **`Bubble Sidecar` (`气泡随行`)** recedes to the screen edge with `FLAG_NOT_FOCUSABLE` so it never steals input focus, while **in-place password blindfolding** severs DOM/OCR reads, halts local logging, and raises Android OS-enforced `FLAG_SECURE` (`0x00002000`) the millisecond a password, OTP, or payment field appears—keeping normal website login cookies alive in-window.
 
 ---
 
@@ -24,7 +24,7 @@ When over two-thirds of everyday lookups end directly in a conversational answer
 | **Layer 2 · Open Sash Contract (This Repo)** | `com.mirror.sash.api` (`MirrorSashController`, `SashSecurityInvariantSpec`), `schemas/sash_session_v1.schema.json`, and `SystemBrowserFallbackSashController` | **`Apache License 2.0`** (`specs/CHATSURF_AND_SASH_SPEC_v1_0.md`: `CC BY-NC 4.0`) | **Open source** — establishes a verifiable industry safety baseline and guarantees 100% standalone compilation without vendor lock-in. |
 | **Layer 3 · Mirror-Sash Core Engine** | **`mirror-sash-release.aar`** (dual-channel distillation, smart popup/first-party coupon separation, hidden-CSS sanitizer, pre-masked offline OCR & slot relay) | **Permanently Closed-Source Proprietary** — owned & maintained by **JadeAurum (玉可金)** | Bundled exclusively inside official **Mirror Origin** builds. **Not distributed as a standalone free binary SDK.** |
 
-> **Note on `CC BY-NC 4.0` vs. `Apache License 2.0`**: `CC BY-NC 4.0` applies solely to reselling the prose specification document (`specs/`). Implementing `com.mirror.sash.api` and `schemas/sash_session_v1.schema.json` in commercial or non-commercial software under **Apache License 2.0** is unrestricted and welcomed.
+> **Note on `CC BY-NC 4.0` vs. `Apache License 2.0`**: `CC BY-NC 4.0` restricts commercial reuse and distribution of the specification prose itself (`specs/`) only. Implementing `com.mirror.sash.api` and `schemas/sash_session_v1.schema.json` in commercial or non-commercial software under **Apache License 2.0** is unrestricted and welcomed.
 
 ---
 
@@ -41,6 +41,6 @@ When over two-thirds of everyday lookups end directly in a conversational answer
 ## 4. 中文简述
 
 本仓库公开 **Mirror-Sash（推窗）** 与 **对话式上网（`ChatSurf` / `Conversational Surfing`）** 的纯接口契约与安全标准（**`Apache License 2.0`**）：
-- 锁定五项机械安全不变量：`PORT_4` 独立出境开关与双进程物理隔离、`speaker = "webview_summary"` `<data_fence>` 网页文本零指令权、`<= 40` 项只读控件快照（物理禁读 `.value`）、遇密码/验证码/收银台毫秒级**原地闭眼 + 系统硬件级 `FLAG_SECURE` 防截屏**（同时保住站内 `Cookie`），以及约 150 行的开源系统浏览器降级桩 `SystemBrowserFallbackSashController`。
+- 锁定五项机械安全不变量：`PORT_4` 独立出境开关与双进程物理隔离、`speaker = "webview_summary"` `<data_fence>` 网页文本零指令权、`<= 40` 项只读控件快照（物理禁读 `.value`）、遇密码/验证码/收银台毫秒级**原地闭眼 + 系统级强制 `FLAG_SECURE` 防截屏**（同时保住站内 `Cookie`），以及约 150 行的开源系统浏览器降级桩 `SystemBrowserFallbackSashController`。
 - **`Mirror-Sash` 闭源核心引擎（`mirror-sash-release.aar`）** 与 `Mirror-Router`、`Mirror-Pilot` 同属 **JadeAurum（玉可金）** 独立持有的永久闭源专有资产，仅内置于官方 **镜·始（Mirror Origin）** 发行版中；企业与 OEM 合作请联系 `contact@mirrorpce.com`。
 - 配套端侧路由与选步契约仓：[`MirrorPCE/router-api`](https://github.com/MirrorPCE/router-api) · 架构标准仓：[`MirrorPCE/pce-spec`](https://github.com/MirrorPCE/pce-spec)。

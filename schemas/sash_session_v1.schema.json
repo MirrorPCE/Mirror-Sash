@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mirrorpce.com/schemas/sash_session_v1.schema.json",
   "title": "Mirror Sash Conversational Surfing Session & Viewport Contract v1 (sash_session_v1)",
-  "description": "Open Apache-2.0 interface schema for Conversational Surfing (ChatSurf) and Mirror Sash (推窗). Enforces external data fencing (speaker=webview_summary), <= 40 viewport control budget with zero input .value reads, and in-place blindfold FLAG_SECURE protection on password/OTP/payment pages.",
+  "description": "Open Apache-2.0 interface schema for Conversational Surfing (ChatSurf) and Mirror Sash (推窗). Defines and validates wire-level session invariants for external data fencing (speaker=webview_summary), <= 40 viewport control budget with zero input .value reads, and in-place blindfold FLAG_SECURE protection on password/OTP/payment pages.",
   "type": "object",
   "required": [
     "schema",
@@ -16,6 +16,19 @@
     "viewport_items"
   ],
   "additionalProperties": false,
+  "if": {
+    "properties": {
+      "blindfold_active": { "const": true }
+    },
+    "required": ["blindfold_active"]
+  },
+  "then": {
+    "properties": {
+      "flag_secure_required": { "const": true },
+      "viewport_items": { "maxItems": 0 },
+      "relay_slots": { "type": "null" }
+    }
+  },
   "properties": {
     "schema": {
       "type": "string",
@@ -48,7 +61,7 @@
     },
     "flag_secure_required": {
       "type": "boolean",
-      "description": "Must be true whenever blindfold_active is true so the host window enables Android hardware FLAG_SECURE (0x2000)."
+      "description": "Must be true whenever blindfold_active is true so the host window enables Android OS-enforced FLAG_SECURE (0x2000)."
     },
     "speaker_tag": {
       "type": "string",
