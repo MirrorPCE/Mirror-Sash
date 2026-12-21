@@ -1,7 +1,20 @@
 # Mirror-Sash (推窗) · ChatSurf
 
 > **Open interface contract & safety invariants (`Apache License 2.0`)** for **Mirror-Sash (`推窗`)** and the **ChatSurf (`Conversational Surfing` / `对话式上网`)** mobile paradigm in **Mirror Origin (`镜·始`)**.  
-> Official site: **[mirrorpce.com](https://mirrorpce.com)** · Architecture & Dual-Device Benchmarks: **[mirrorpce.com/router](https://mirrorpce.com/router)** · Trust & Audit Status: **[mirrorpce.com/trust](https://mirrorpce.com/trust)**
+> Official site: **[mirrorpce.com/en](https://mirrorpce.com/en)** · Developer Docs: **[mirrorpce.com/en/developers](https://mirrorpce.com/en/developers)** · Trust & Audit Status: **[mirrorpce.com/en/trust](https://mirrorpce.com/en/trust)**
+
+### At a Glance (15-Second Summary)
+
+- **What this repo is**: Pure Kotlin (JVM 17) interface contract, Draft 2020-12 JSON Schema (`sash_session_v1`), and Apache 2.0 fallback stub (`SystemBrowserFallbackSashController`) defining mechanical safety invariants for on-device Android WebView sessions (`Mirror-Sash` / `ChatSurf`) in **Mirror Origin**.
+- **Verify locally in one command** (JDK 17+, Gradle Wrapper 8.13 included, zero proprietary binaries or API keys required):
+  ```bash
+  ./gradlew test
+  ```
+- **Current status & honest boundaries (as of 2026-12)**:
+  - The **Mirror Origin** Android 12+ host application is still in pre-launch real-device stabilization; **no public APK download is open yet** (join the release notice waitlist at [mirrorpce.com/en/download](https://mirrorpce.com/en/download)).
+  - All dual-device benchmark figures published in our docs come from **internal controlled team tests**; **no independent third-party security audit has been completed yet**.
+  - This repository holds **only** the Apache 2.0 open contract and fallback stub—not the closed-source core engine binary.
+- **English links**: Interactive WebView safety state-machine lab: **[mirrorpce.com/en/labs/webview-safety](https://mirrorpce.com/en/labs/webview-safety)** · Developer docs: **[mirrorpce.com/en/developers](https://mirrorpce.com/en/developers)** · Pre-launch waitlist: **[mirrorpce.com/en/download](https://mirrorpce.com/en/download)**
 
 ---
 
@@ -11,7 +24,7 @@ When over two-thirds of everyday lookups end directly in a conversational answer
 
 **ChatSurf (`Conversational Surfing` / `对话式上网`)** inverts the mobile web relationship:
 1. **`Chat Home` (`对话主页`)** is the single clean entry point; static factual reads finish silently in the background without waking a browser renderer.
-2. **`Mirror-Sash` (`推窗`)**—named after the 17th-century counter-balanced *sash window* (a clear pane of glass sliding open on demand, without heavy *UI chrome*)—renders the real webpage when visual verification, first-party store coupons, forms, or checkout are needed.
+2. **`Mirror-Sash` (`推窗`)**—named after the 17th-century counter-balanced *sash window* (a clear pane of glass sliding open on demand, without heavy *UI chrome*)—renders the real webpage when visual verification, on-page store promotions, forms, or checkout are needed.
 3. **`Bubble Sidecar` (`气泡随行`)** recedes to the screen edge with `FLAG_NOT_FOCUSABLE` so it never steals input focus, while **in-place password blindfolding** severs DOM/OCR reads, halts local logging, and raises Android OS-enforced `FLAG_SECURE` (`0x00002000`) the millisecond a password, OTP, or payment field appears—keeping normal website login cookies alive in-window.
 
 ---
@@ -22,7 +35,7 @@ When over two-thirds of everyday lookups end directly in a conversational answer
 | :--- | :--- | :--- | :--- |
 | **Layer 1 · Host Application** | **Mirror Origin（镜·始）** Android host shell, deterministic safety gates, and UI | **`PolyForm Noncommercial 1.0.0`** (user data export format specs: **`CC BY 4.0`**) | Source available, free for personal use; commercial use requires written permission (`contact@mirrorpce.com`). |
 | **Layer 2 · Open Sash Contract (This Repo)** | `com.mirror.sash.api` (`MirrorSashController`, `SashSecurityInvariantSpec`), `schemas/sash_session_v1.schema.json`, and `SystemBrowserFallbackSashController` | **`Apache License 2.0`** (`specs/CHATSURF_AND_SASH_SPEC_v1_0.md`: `CC BY-NC 4.0`) | **Open source** — establishes a verifiable industry safety baseline and guarantees 100% standalone compilation without vendor lock-in. |
-| **Layer 3 · Mirror-Sash Core Engine** | **`mirror-sash-release.aar`** (dual-channel distillation, smart popup/first-party coupon separation, hidden-CSS sanitizer, pre-masked offline OCR & slot relay) | **Permanently Closed-Source Proprietary** — owned & maintained by **JadeAurum (玉可金)** | Bundled exclusively inside official **Mirror Origin** builds. **Not distributed as a standalone free binary SDK.** |
+| **Layer 3 · Mirror-Sash Core Engine** | **`mirror-sash-release.aar`** (dual-channel distillation, smart popup filtering, hidden-CSS sanitizer, and offline visual/slot relay) | **Permanently Closed-Source Proprietary** — owned & maintained by **JadeAurum (玉可金)** | Bundled exclusively inside official **Mirror Origin** builds. **Not distributed as a standalone free binary SDK.** |
 
 > **Note on `CC BY-NC 4.0` vs. `Apache License 2.0`**: `CC BY-NC 4.0` restricts commercial reuse and distribution of the specification prose itself (`specs/`) only. Implementing `com.mirror.sash.api` and `schemas/sash_session_v1.schema.json` in commercial or non-commercial software under **Apache License 2.0** is unrestricted and welcomed.
 
