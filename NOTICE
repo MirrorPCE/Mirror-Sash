@@ -9,12 +9,12 @@ SCOPE OF APACHE LICENSE 2.0 & PROPRIETARY BOUNDARY
 ================================================================================
 
 1. Apache License 2.0 applies SOLELY to the narrow interface contract in this
-   repository (`MirrorRouter`, `MirrorPilot`, `MirrorSashController` under
-   `com.mirror.sash.api`, data models, JSON Schemas, safety tier documentation,
-   and the reference `FallbackRouter` / `FallbackPilot` /
-   `SystemBrowserFallbackSashController` implementations).
+   repository (`MirrorSashController` under `com.mirror.sash.api`, companion
+   `MirrorRouter` / `MirrorStepper` contracts, data models, JSON Schemas, safety
+   tier documentation, and the reference `SystemBrowserFallbackSashController` /
+   `FallbackRouter` / `FallbackStepper` implementations).
 
-2. Proprietary Core Engines (`Mirror-Router` and `Mirror-Pilot` compiled `.aar`
+2. Proprietary Core Engines (`Mirror-Router` and `Mirror-Stepper` compiled `.aar`
    native libraries and encrypted `.mrpack` model packages, and `Mirror Sash`
    compiled `mirror-sash-release.aar`) are permanently closed-source proprietary
    assets owned and maintained by JadeAurum (玉可金). They are authorized for
@@ -27,7 +27,7 @@ SCOPE OF APACHE LICENSE 2.0 & PROPRIETARY BOUNDARY
    PCE specification prose (`MirrorPCE/pce-spec`) is licensed under CC BY-NC 4.0.
 
 4. Trademarks: "Mirror", "MirrorPCE", "Mirror Origin", "镜·始", "Mirror-Router",
-   "Mirror-Pilot", "Mirror Sash", "ChatSurf", and "JadeAurum" are trademarks or
+   "Mirror-Stepper", "Mirror Sash", "ChatSurf", and "JadeAurum" are trademarks or
    brand identifiers of JadeAurum / Mirror Project. Apache License 2.0 §6 grants
    no trademark rights beyond customary descriptive origin attribution.
 

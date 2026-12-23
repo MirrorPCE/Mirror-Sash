@@ -55,5 +55,5 @@ When over two-thirds of everyday lookups end directly in a conversational answer
 
 本仓库公开 **Mirror-Sash（推窗）** 与 **对话式上网（`ChatSurf` / `Conversational Surfing`）** 的纯接口契约与安全标准（**`Apache License 2.0`**）：
 - 锁定五项机械安全不变量：`PORT_4` 独立出境开关与双进程物理隔离、`speaker = "webview_summary"` `<data_fence>` 网页文本零指令权、`<= 40` 项只读控件快照（物理禁读 `.value`）、遇密码/验证码/收银台毫秒级**原地闭眼 + 系统级强制 `FLAG_SECURE` 防截屏**（同时保住站内 `Cookie`），以及约 150 行的开源系统浏览器降级桩 `SystemBrowserFallbackSashController`。
-- **`Mirror-Sash` 闭源核心引擎（`mirror-sash-release.aar`）** 与 `Mirror-Router`、`Mirror-Pilot` 同属 **JadeAurum（玉可金）** 独立持有的永久闭源专有资产，仅内置于官方 **镜·始（Mirror Origin）** 发行版中；企业与 OEM 合作请联系 `contact@mirrorpce.com`。
+- **`Mirror-Sash` 闭源核心引擎（`mirror-sash-release.aar`）** 与 `Mirror-Router`、`Mirror-Stepper（选步引擎）` 同属 **JadeAurum（玉可金）** 独立持有的永久闭源专有资产，仅内置于官方 **镜·始（Mirror Origin）** 发行版中；企业与 OEM 合作请联系 `contact@mirrorpce.com`。
 - 配套端侧路由与选步契约仓：[`MirrorPCE/router-api`](https://github.com/MirrorPCE/router-api) · 架构标准仓：[`MirrorPCE/pce-spec`](https://github.com/MirrorPCE/pce-spec)。

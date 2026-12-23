@@ -6,11 +6,11 @@ Thank you for helping keep the **MirrorPCE** interface contract clean, auditable
 
 PRs to this repository are welcome for:
 - Interface documentation, KDoc clarifications, and schema validation fixes (`schemas/*.json`)
-- Improvements or unit tests for `FallbackRouter` / `FallbackPilot` (including regex PII redaction edge cases)
+- Improvements or unit tests for `SystemBrowserFallbackSashController` (and companion `FallbackRouter` / `FallbackStepper` contracts)
 - Typo fixes, build hygiene, and safety-tier documentation (`docs/SAFETY_TIERS.md`)
 
 **Out of scope for PRs**:
-- Proprietary `Mirror-Router` or `Mirror-Pilot` C++/JNI/model changes (maintained closed-source by JadeAurum; please open a GitHub Issue for bug reports or contract proposals).
+- Proprietary `Mirror-Sash`, `Mirror-Router`, or `Mirror-Stepper` closed-source engine changes (maintained closed-source by JadeAurum; please open a GitHub Issue for bug reports or contract proposals).
 - Any binary artifacts (`.aar`, `.so`, `.mrpack`, `.gguf`, `.mnn`, `.bin`), model weights, API keys, or non-Apache-2.0-compatible dependencies (e.g., GPL/LGPL/AGPL).
 
 ## Licensing & Sign-Off (DCO)
